@@ -1,0 +1,64 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@(ViewData["Title"])</title>
+
+    <!-- خطوط Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <!-- ملفات CSS -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/DevWorx.styles.css" asp-append-version="true" />
+</head>
+<body>
+
+    <!-- ✅ Header من القالب العربي -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>ديف وركس</h1>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="@Url.Action("Index", "Home")#services">الخدمات</a></li>
+                    <li><a href="@Url.Action("Index", "Home")#packages">الباقات</a></li>
+                    <li><a href="#blog">المدونة</a></li>
+                    <li><a href="#about">عن الشركة</a></li>
+                    <li><a href="#contact">اتصل بنا</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ✅ هنا ستُعرض الصفحات مثل Index و About -->
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    @* <!-- ✅ Footer بسيط (يمكنك نسخه من القالب أيضًا) -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 ديف وركس. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer> *@
+
+    <!-- ✅ سكربتات -->
+    <link rel="stylesheet" href="~/lib/simditor/styles/simditor.css" />
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    @* <script src="~/lib/simditor/scripts/jquery.min.js"></script> *@
+    <script src="~/lib/simditor/scripts/module.js"></script>
+    <script src="~/lib/simditor/scripts/hotkeys.js"></script>
+    <script src="~/lib/simditor/scripts/uploader.js"></script>
+    <script src="~/lib/simditor/scripts/simditor.js"></script>
+
+    @* <script src="~/lib/jquery/dist/jquery.min.js"></script> *@
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/script.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

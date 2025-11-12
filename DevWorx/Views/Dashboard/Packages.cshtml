@@ -1,0 +1,89 @@
+﻿@* @model List<DevWorx.Models.Packages>
+@{
+    ViewData["Title"] = "قائمة الباقات - لوحة التحكم";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<style>
+    body {
+        direction: rtl;
+        font-family: 'Tajawal', sans-serif;
+        text-align: right;
+    }
+
+    h1 {
+        color: #2c3e50;
+        border-bottom: 2px solid #27ae60;
+        padding-bottom: 10px;
+    }
+
+    .add-link {
+        background: #27ae60;
+        color: white;
+        padding: 10px 15px;
+        border-radius: 6px;
+        text-decoration: none;
+        display: inline-block;
+        margin-bottom: 15px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+    }
+
+    th, td {
+        border: 1px solid #ddd;
+        padding: 10px;
+    }
+
+    th {
+        background: #f2f2f2;
+    }
+
+    .message {
+        background: #d4edda;
+        color: #155724;
+        padding: 10px;
+        border-radius: 6px;
+        margin-bottom: 10px;
+    }
+</style>
+
+<h1>قائمة الباقات</h1>
+
+@if (TempData["Message"] != null)
+{
+    <div class="message">@TempData["Message"]</div>
+}
+
+<a href="/Dashboard/PackagesCreate" class="add-link">➕ إضافة باقة جديدة</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>اسم الباقة</th>
+            <th>الوصف</th>
+            <th>السعر الحالي</th>
+            <th>السعر القديم</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.Title</td>
+                <td>@p.Description</td>
+                <td>@p.CurrentPrice.ToString("N2") ريال</td>
+                <td>@(p.OldPrice.HasValue? p.OldPrice.Value.ToString("N2") + " ريال" : "-")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (!Model.Any())
+{
+    <p style="text-align:center;color:#888;">لا توجد باقات بعد.</p>
+}
+ *@

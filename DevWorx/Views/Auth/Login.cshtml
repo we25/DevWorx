@@ -1,0 +1,223 @@
+﻿@model DevWorx.Models.VM.LoginVM
+@{
+    ViewData["Title"] = "تسجيل الدخول";
+    Layout = "";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="~/css/login.css" />
+
+<div class="login-wrapper">
+    <div class="login-card">
+        <div class="login-header">
+            <h2>مرحبا بك في DevWorx</h2>
+            <p>سجّل دخولك للمتابعة</p>
+        </div>
+
+        <form asp-action="Login" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+
+            <div class="login-field">
+                <label asp-for="Email">البريد الإلكتروني</label>
+                <input asp-for="Email" type="email" placeholder="أدخل بريدك الإلكتروني" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="login-field">
+                <label asp-for="Password">كلمة المرور</label>
+                <input asp-for="Password" type="password" placeholder="أدخل كلمة المرور" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+            <div class="login-options">
+                <label>
+                    <input asp-for="RemmberMe" type="checkbox" /> تذكرني
+                </label>
+                <a href="#" class="forgot-password">نسيت كلمة المرور؟</a>
+            </div>
+
+            <button type="submit" class="login-btn">تسجيل الدخول</button>
+        </form>
+
+        <div class="login-footer">
+            <p>ليس لديك حساب؟ <a href="@Url.Action("Register", "Auth")">سجّل الآن</a></p>
+        </div>
+    </div>
+</div>
+
+
+@* @model DevWorx.Models.VM.LoginVM
+@{
+    ViewData["Title"] = "تسجيل الدخول";
+    Layout = "";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
+
+<div class="login-wrapper">
+    <div class="login-card">
+        <div class="login-header">
+            <h2>مرحبا بك في DevWorx</h2>
+            <p>سجّل دخولك للمتابعة</p>
+        </div>
+
+        <form asp-action="Login" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+
+            <div class="login-field">
+                <label asp-for="Email">البريد الإلكتروني</label>
+                <input asp-for="Email" type="email" placeholder="أدخل بريدك الإلكتروني" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="login-field">
+                <label asp-for="Password">كلمة المرور</label>
+                <input asp-for="Password" type="password" placeholder="أدخل كلمة المرور" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+            <div class="login-options">
+                <label>
+                    <input asp-for="RemmberMe" type="checkbox" /> تذكرني
+                </label>
+                <a href="#" class="forgot-password">نسيت كلمة المرور؟</a>
+            </div>
+
+            <button type="submit" class="login-btn">تسجيل الدخول</button>
+        </form>
+
+        <div class="login-footer">
+            <p>ليس لديك حساب؟ <a href="@Url.Action("Register", "Auth")">سجّل الآن</a></p>
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        font-family: 'Cairo', sans-serif;
+        background: linear-gradient(135deg, #0D304E, #0d6efd);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0;
+    }
+
+    .login-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        padding: 20px;
+    }
+
+    .login-card {
+        background: #fff;
+        border-radius: 15px;
+        padding: 40px 30px;
+        max-width: 400px;
+        width: 100%;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .login-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+    .login-header h2 {
+        margin: 0;
+        color: #0D304E;
+        font-weight: 700;
+        font-size: 24px;
+        text-align: center;
+    }
+
+    .login-header p {
+        color: #6c757d;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .login-field {
+        margin-bottom: 20px;
+    }
+
+        .login-field label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .login-field input {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+
+            .login-field input:focus {
+                outline: none;
+                border-color: #0d6efd;
+                box-shadow: 0 0 5px rgba(13, 110, 253, 0.3);
+            }
+
+    .login-options {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        font-size: 14px;
+    }
+
+        .login-options input[type="checkbox"] {
+            margin-right: 5px;
+        }
+
+    .forgot-password {
+        color: #0d6efd;
+        text-decoration: none;
+    }
+
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+
+    .login-btn {
+        width: 100%;
+        background: #0D304E;
+        color: #fff;
+        padding: 12px 0;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+        .login-btn:hover {
+            background: #0d6efd;
+        }
+
+    .login-footer {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 14px;
+        color: #6c757d;
+    }
+
+        .login-footer a {
+            color: #0d6efd;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+            .login-footer a:hover {
+                text-decoration: underline;
+            }
+</style>
+ *@

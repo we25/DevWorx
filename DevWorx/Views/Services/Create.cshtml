@@ -1,0 +1,91 @@
+﻿@{
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+@model DevWorx.Models.Services
+@{
+    ViewData["Title"] = "إضافة خدمة جديدة";
+}
+
+<link rel="stylesheet" href="~/css/style.css" />
+
+<section class="services">
+    <div class="container">
+        <div class="form-card">
+            <h2 class="form-title">إضافة خدمة جديدة</h2>
+
+            <form asp-action="Create" method="post" enctype="multipart/form-data" class="service-form">
+                <div class="form-row">
+                    <label asp-for="Title" class="form-label">عنوان الخدمة</label>
+                    <input asp-for="Title" class="contact-form-input form-input" />
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                </div>
+
+                <div class="form-row">
+                    <label asp-for="Description" class="form-label">وصف الخدمة</label>
+                    <textarea asp-for="Description" class="contact-form-input form-textarea"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+
+                <div class="form-row">
+                    <label asp-for="ImageFile" class="form-label">صورة الخدمة</label>
+                    <input asp-for="ImageFile" type="file" class="contact-form-input form-input file-input" accept="image/*" id="ImageFileInput" />
+                    <span asp-validation-for="ImageFile" class="text-danger"></span>
+                </div>
+
+                <!-- معاينة الصورة المختارة -->
+                <div class="form-row preview-row" style="display:none;" id="imagePreviewWrapper" aria-hidden="true">
+                    <label class="form-label">معاينة الصورة</label>
+                    <div class="preview-box">
+                        <img id="imagePreview" class="preview-img" src="#" alt="معاينة الصورة" />
+                    </div>
+                </div>
+
+                <div class="form-row btn-row">
+                    <button type="submit" class="cta-btn form-btn">حفظ الخدمة</button>
+                    <a class="cta-btn form-btn cancel-btn" href="@Url.Action("Index", "Services")">إلغاء</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        // عرض معاينة للصورة عند اختيار ملف
+        (function () {
+            const input = document.getElementById('ImageFileInput');
+            const previewWrapper = document.getElementById('imagePreviewWrapper');
+            const img = document.getElementById('imagePreview');
+
+            if (!input) return;
+
+            input.addEventListener('change', function (e) {
+                const file = (e.target.files && e.target.files[0]) || null;
+                if (!file) {
+                    previewWrapper.style.display = 'none';
+                    previewWrapper.setAttribute('aria-hidden', 'true');
+                    img.src = '#';
+                    return;
+                }
+
+                if (!file.type.startsWith('image/')) {
+                    previewWrapper.style.display = 'none';
+                    previewWrapper.setAttribute('aria-hidden', 'true');
+                    img.src = '#';
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function (event) {
+                    img.src = event.target.result;
+                    previewWrapper.style.display = 'block';
+                    previewWrapper.setAttribute('aria-hidden', 'false');
+                };
+                reader.readAsDataURL(file);
+            });
+        })();
+    </script>
+}

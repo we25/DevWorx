@@ -1,0 +1,95 @@
+﻿@{
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+@model DevWorx.Models.Services
+@{
+    ViewData["Title"] = "تعديل الخدمة";
+}
+<link rel="stylesheet" href="~/css/style.css">
+
+<section class="services">
+    <div class="container">
+        <div class="form-card">
+            <h2 class="form-title">تعديل الخدمة</h2>
+
+            <form asp-action="Edit" method="post" enctype="multipart/form-data" class="service-form">
+                <input type="hidden" asp-for="Id" />
+
+                <div class="form-row">
+                    <label asp-for="Title" class="form-label">عنوان الخدمة</label>
+                    <input asp-for="Title" class="contact-form-input form-input" />
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                </div>
+
+                <div class="form-row">
+                    <label asp-for="Description" class="form-label">وصف الخدمة</label>
+                    <textarea asp-for="Description" class="contact-form-input form-textarea"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+
+                <div class="form-row">
+                    <label>الصورة الحالية</label>
+                    <img src="~/@Model.ImageUrl" alt="@Model.Title" class="preview-img" />
+                </div>
+
+                <div class="form-row">
+                    <label>استبدال الصورة (اختياري)</label>
+                    <input asp-for="ImageFile" type="file" class="contact-form-input form-input" />
+                    <span asp-validation-for="ImageFile" class="text-danger"></span>
+                </div>
+
+                <div class="form-row btn-row">
+                    <button type="submit" class="cta-btn form-btn">حفظ التعديلات</button>
+                    <a class="cta-btn form-btn cancel-btn" href="@Url.Action("Index", "Services")">إلغاء</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
+
+@* @model DevWorx.Models.Services
+@{
+    ViewData["Title"] = "تعديل الخدمة";
+}
+<link rel="stylesheet" href="~/css/style.css">
+
+<section class="services">
+    <div class="container" style="max-width:600px;">
+        <h2>تعديل الخدمة</h2>
+        <form asp-action="Edit" method="post" enctype="multipart/form-data">
+            <input type="hidden" asp-for="Id" />
+            <div style="margin-bottom:15px;">
+                <label>عنوان الخدمة</label>
+                <input asp-for="Title" class="contact-form-input" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+            <div style="margin-bottom:15px;">
+                <label>وصف الخدمة</label>
+                <textarea asp-for="Description" class="contact-form-input"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+            <div style="margin-bottom:15px;">
+                <label>الصورة الحالية</label><br />
+                <img src="~/@Model.ImageUrl" alt="@Model.Title" style="width:100%; max-height:250px; object-fit:cover; margin-bottom:10px; border-radius:5px;">
+            </div>
+            <div style="margin-bottom:15px;">
+                <label>استبدال الصورة (اختياري)</label>
+                <input asp-for="ImageFile" type="file" class="contact-form-input" />
+                <span asp-validation-for="ImageFile" class="text-danger"></span>
+            </div>
+            <button type="submit" class="cta-btn">حفظ التعديلات</button>
+            <a class="cta-btn" href="@Url.Action("Index", "Services")" style="background:#0D304E;">إلغاء</a>
+        </form>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+ *@

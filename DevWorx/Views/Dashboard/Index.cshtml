@@ -1,0 +1,49 @@
+﻿@{
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    ViewData["Title"] = "لوحة التحكم";
+    var servicesCount = ViewData["ServicesCount"] ?? 0;
+    var packagesCount = ViewData["PackagesCount"] ?? 0;
+}
+
+<div class="dashboard-container">
+
+    <h1 class="dashboard-title">لوحة التحكم — DevWorx</h1>
+
+    <div class="dashboard-cards">
+        <div class="dashboard-card">
+            <h5>عدد الخدمات</h5>
+            <h2>@servicesCount</h2>
+            <p>إجمالي الخدمات المسجلة في النظام</p>
+            <div class="card-buttons">
+                <a class="btn-primary" href="@Url.Action("Index", "Services")">عرض الخدمات</a>
+                <a class="btn-outline" href="@Url.Action("Create", "Services")">إضافة خدمة جديدة</a>
+            </div>
+        </div>
+
+        <div class="dashboard-card">
+            <h5>عدد الباقات</h5>
+            <h2>@packagesCount</h2>
+            <p>إجمالي الباقات المسجلة في النظام</p>
+            <div class="card-buttons">
+                <a class="btn-primary" href="@Url.Action("Index", "Packages")">عرض الباقات</a>
+                <a class="btn-outline" href="@Url.Action("Create", "Packages")">إضافة باقة جديدة</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-shortcuts">
+        <h5>روابط سريعة</h5>
+        <div class="shortcuts-buttons">
+            <a class="btn-secondary" href="@Url.Action("Index", "Home")">الصفحة الرئيسية</a>
+            <a class="btn-secondary" href="@Url.Action("Index", "Services")">قائمة الخدمات</a>
+            <a class="btn-secondary" href="@Url.Action("Index", "Packages")">قائمة الباقات</a>
+            <a class="btn-danger" href="#" onclick="document.getElementById('logoutForm').submit();return false;">تسجيل الخروج</a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @* يمكنك إضافة رسوم بيانية أو إحصائيات ديناميكية لاحقًا باستخدام Chart.js أو أي مكتبة أخرى *@
+}
+
+

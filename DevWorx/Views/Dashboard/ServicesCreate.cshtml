@@ -1,0 +1,20 @@
+﻿@* @model DevWorx.Models.Services
+@{
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    ViewData["Title"] = "إضافة خدمة جديدة";
+}
+
+<h2>إضافة خدمة جديدة</h2>
+
+<form asp-action="ServicesCreate" method="post">
+    <div class="mb-3">
+        <label>اسم الخدمة</label>
+        <input asp-for="Name" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label>الوصف</label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+    </div>
+    <button type="submit" class="btn btn-success">حفظ</button>
+</form>
+ *@

@@ -1,0 +1,67 @@
+﻿@{
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+@model IEnumerable<DevWorx.Models.Services>
+@{
+    ViewData["Title"] = "خدماتنا";
+}
+<link rel="stylesheet" href="~/css/style.css">
+
+<section class="services">
+    <div class="container">
+        <h2>خدماتنا</h2>
+        <div class="services-grid">
+            @foreach (var service in Model)
+            {
+                <div class="service-card">
+                    <img src="~/@service.ImageUrl" alt="@service.Title">
+                    <h3>@service.Title</h3>
+                    <p>@service.Description</p>
+                    <div class="service-actions" style="margin-top:10px; display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+                        <a class="cta-btn" style="background:#0D304E; padding:0.5rem 1rem; font-size:0.9rem;" href="@Url.Action("Details", "Services", new { id = service.Id })">التفاصيل</a>
+                        <a class="cta-btn" style="background:#F58307; padding:0.5rem 1rem; font-size:0.9rem;" href="@Url.Action("Edit", "Services", new { id = service.Id })">تعديل</a>
+                        <a class="cta-btn" style="background:red; padding:0.5rem 1rem; font-size:0.9rem;" href="@Url.Action("Delete", "Services", new { id = service.Id })">حذف</a>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div style="text-align:center; margin-top:30px;">
+            <a class="cta-btn" style="padding:0.7rem 1.5rem; font-size:1rem;" href="@Url.Action("Create", "Services")">إضافة خدمة جديدة</a>
+        </div>
+    </div>
+</section>
+
+
+
+@* @model IEnumerable<DevWorx.Models.Services>
+@{
+    ViewData["Title"] = "خدماتنا";
+}
+<link rel="stylesheet" href="~/css/style.css">
+
+<section class="services">
+    <div class="container">
+        <h2>خدماتنا</h2>
+        <div class="services-grid">
+            @foreach (var service in Model)
+            {
+                <div class="service-card">
+                    <img src="~/@service.ImageUrl" alt="@service.Title">
+                    <h3>@service.Title</h3>
+                    <p>@service.Description</p>
+                    <div class="service-actions" style="margin-top:10px;">
+                        <a class="cta-btn" href="@Url.Action("Details", "Services", new { id = service.Id })">التفاصيل</a>
+                        <a class="cta-btn" href="@Url.Action("Edit", "Services", new { id = service.Id })">تعديل</a>
+                        <a class="cta-btn" href="@Url.Action("Delete", "Services", new { id = service.Id })" style="background:red;">حذف</a>
+                    </div>
+                </div>
+            }
+        </div>
+        <div style="text-align:center; margin-top:30px;">
+            <a class="cta-btn" href="@Url.Action("Create", "Services")">إضافة خدمة جديدة</a>
+        </div>
+    </div>
+</section>
+ *@

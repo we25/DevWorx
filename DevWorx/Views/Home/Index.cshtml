@@ -1,0 +1,253 @@
+﻿@model DevWorx.Models.VM.HomeIndexVM
+
+@* @model List<DevWorx.Models.Services> *@
+
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    @* <title>ديف وركس | حلول تسويقية متكاملة</title> *@
+    @{
+        ViewData["Title"] = "ديف وركس | حلول تسويقية متكاملة";
+    }
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>ديف وركس</h1>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#services">الخدمات</a></li>
+                    <li><a href="#packages">الباقات</a></li>
+                    <li><a href="#packages">المدونة</a></li>
+                    <li><a href="#about">عن الشركة</a></li>
+                    <li><a href="#contact">اتصل بنا</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section مع فيديو خلفية -->
+    <!-- Hero Section مع فيديو خلفية كامل العرض -->
+    <section id="home" class="hero">
+        <video autoplay muted loop playsinline class="hero-video">
+            <source src="Assets/video/video_a1.mp4" type="video/mp4">
+            <!-- الفيديو فقط، بدون fallback صورة -->
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <h2>حلول تسويقية متكاملة لتعزيز حضورك الرقمي</h2>
+            <p>نوفر خدمات احترافية في التسويق الإلكتروني، إدارة التواصل الاجتماعي، وتحسين محركات البحث لزيادة مبيعاتك.</p>
+            <button class="cta-btn">حجز استشارة مجانية</button>
+            <div class="chat-placeholder">دردشة مباشرة</div>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <div class="container">
+            <h2>خدماتنا</h2>
+            <div class="services-grid">
+                @foreach (var service in Model.Services)
+                {
+                    <div class="service-card">
+                        <a href="@Url.Action("Details", "Services", new { id = service.Id })" class="service-card-link">
+                                <img src="@(!string.IsNullOrEmpty(service.ImageUrl) ? service.ImageUrl : "Assets/images/default-service.jpg")"
+                                     alt="@service.Title">
+                                <h3>@service.Title</h3>
+                                <p>@service.Description</p>
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+
+       
+       <style>
+           /* اجعل البطاقة بأكملها قابلة للنقر */
+           .service-card-link {
+               text-decoration: none;
+               color: inherit;
+           }
+       </style>
+
+
+    <!-- ✅ قسم الباقات -->
+    <section id="packages" class="packages">
+        <div class="container">
+            <h2>باقاتنا الشهرية</h2>
+            <p class="section-subtitle">اختر الباقة المناسبة لاحتياجاتك، مع خدمات أساسية متكاملة وأسعار مرنة بالريال السعودي.</p>
+            <div class="packages-grid">
+                @foreach (var package in Model.Packages)
+                {
+                    <div class="package-card">
+                        <h3>@package.Title</h3>
+
+                        <div class="price">
+                            @package.CurrentPrice.ToString("0") ريال
+                            @if (package.OldPrice.HasValue)
+                            {
+                                <del class="ms-2">@package.OldPrice.Value.ToString("0") ريال</del>
+                            }
+                        </div>
+
+                        <ul>
+                            @Html.Raw(package.Description) <!-- يظهر الوصف بالنقاط من Simditor -->
+                        </ul>
+
+                        <button class="package-btn">اختر هذه الباقة</button>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ✅ قسم الباقات -->
+    @* <section id="packages" class="packages">
+        <div class="container">
+            <h2>باقاتنا الشهرية</h2>
+            <p class="section-subtitle">اختر الباقة المناسبة لاحتياجاتك، مع خدمات أساسية متكاملة وأسعار مرنة بالريال السعودي.</p>
+            <div class="packages-grid">
+                @foreach (var package in Model.Packages)
+                {
+                    <div class="package-card basic">
+                        <h3>@package.Title</h3>
+
+                        <div class="price">
+                            @package.CurrentPrice.ToString("0") ريال
+                            @if (package.OldPrice.HasValue)
+                            {
+                                <del class="ms-2">@package.OldPrice.Value.ToString("0") ريال</del>
+                            }
+                        </div>
+
+                        <ul>
+                            <li>إدارة حساب واحد على وسائل التواصل الاجتماعي (نشر محتوى + تصميم بسيط)</li>
+                            <li>تقرير أداء شهري بسيط</li>
+                            <li>دعم أساسي للتفاعل مع المتابعين</li>
+                        </ul>
+                        <button class="package-btn">اختر هذه الباقة</button>
+                    </div>
+                }
+            </div>
+        </div>
+    </section> *@
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <h2>آراء عملائنا</h2>
+            <p class="section-subtitle">استمع إلى تجارب عملائنا الراضين عن خدماتنا.</p>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p>"بفضل باقة النمو، زادت مبيعاتنا بنسبة 40% في أقل من 3 أشهر. فريق ديف وركس محترف ومبدع!"</p>
+                    <div class="author">أحمد الشريف - صاحب متجر إلكتروني</div>
+                </div>
+                <div class="testimonial-card">
+                    <p>"التقارير الأسبوعية ساعدتنا في فهم السوق بشكل أفضل. خدمة ممتازة بأسعار معقولة."</p>
+                    <div class="author">فاطمة العمري - مديرة تسويق</div>
+                </div>
+                <div class="testimonial-card">
+                    <p>"إدارة الحسابات المتعددة كانت سلسة، والحملات الممولة حققت تفاعلاً هائلاً. نوصي بهم بشدة!"</p>
+                    <div class="author">محمد الغامدي - شركة تقنية</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat">
+                    <h3>100+</h3>
+                    <p>عملاء راضين</p>
+                </div>
+                <div class="stat">
+                    <h3>50+</h3>
+                    <p>مشاريع ناجحة</p>
+                </div>
+                <div class="stat">
+                    <h3>5+</h3>
+                    <p>سنوات خبرة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="about-bg-overlay"></div>
+        <div class="container">
+            <div class="about-content">
+                <h2>عن ديف وركس</h2>
+                <p>نحن فريق من المتخصصين في التسويق الرقمي، ملتزمون بتقديم حلول مبتكرة تساعد شركاتك على النمو في السوق التنافسي. مع خبرة تزيد عن 5 سنوات، نجمع بين الإبداع والتكنولوجيا لتحويل أفكارك إلى استراتيجيات ناجحة.</p>
+
+                <div class="about-history">
+                    <h3>قصتنا</h3>
+                    <p>تأسست ديف وركس في عام 2020 كاستجابة للحاجة المتزايدة لخدمات تسويقية رقمية متكاملة في السوق السعودي. بدأنا بفريق صغير من المهندسين والمصممين، وسرعان ما نمونا لنصبح شريكاً موثوقاً لأكثر من 100 عميل في مجالات متنوعة مثل التجارة الإلكترونية والخدمات المهنية. رؤيتنا هي بناء علامات تجارية قوية تدوم لسنوات طويلة.</p>
+                </div>
+
+                <div class="about-values">
+                    <h3>قيمنا الأساسية</h3>
+                    <ul>
+                        <li>
+                            <span class="value-icon">🚀</span>
+                            <span>الابتكار: نستخدم أحدث التقنيات لتقديم حلول فريدة وفعالة.</span>
+                        </li>
+                        <li>
+                            <span class="value-icon">🤝</span>
+                            <span>الشراكة: نبني علاقات طويلة الأمد مبنية على الثقة والنتائج.</span>
+                        </li>
+                        <li>
+                            <span class="value-icon">📊</span>
+                            <span>النتائج: كل مشروع يقاس بنجاحه في زيادة المبيعات والتفاعل.</span>
+                        </li>
+                        <li>
+                            <span class="value-icon">🌟</span>
+                            <span>التميز: نضمن جودة عالية في كل خطوة من العملية.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <p class="about-cta">انضم إلى عملائنا الناجحين اليوم، ودعنا نرفع مستوى أعمالك إلى آفاق جديدة. <a href="#contact">اتصل بنا الآن</a> لمناقشة مشروعك.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>اتصل بنا</h2>
+            <form class="contact-form">
+                <input type="text" placeholder="اسمك" required>
+                <input type="email" placeholder="بريدك الإلكتروني" required>
+                <textarea placeholder="رسالتك" required></textarea>
+                <button type="submit">إرسال</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 ديف وركس. جميع الحقوق محفوظة.</p>
+            <div class="social-links">
+                <a href="#">تويتر</a>
+                <a href="#">إنستغرام</a>
+                <a href="#">لينكدإن</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

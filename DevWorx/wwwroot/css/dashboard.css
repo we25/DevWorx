@@ -1,0 +1,121 @@
+﻿.dashboard-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    font-family: 'Tajawal', sans-serif;
+}
+
+.dashboard-title {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2.2rem;
+    color: #0D304E;
+}
+
+.dashboard-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.dashboard-card {
+    background: #fff;
+    flex: 1 1 300px;
+    max-width: 400px;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+    .dashboard-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+
+    .dashboard-card h5 {
+        font-size: 1.1rem;
+        margin-bottom: 10px;
+        color: #555;
+    }
+
+    .dashboard-card h2 {
+        font-size: 2.5rem;
+        margin: 10px 0;
+        color: #0D304E;
+    }
+
+.card-buttons {
+    margin-top: 15px;
+}
+
+    .card-buttons a {
+        display: inline-block;
+        padding: 8px 18px;
+        margin: 5px;
+        border-radius: 6px;
+        text-decoration: none;
+        transition: 0.2s;
+    }
+
+.btn-primary {
+    background: #0D304E;
+    color: #fff;
+}
+
+    .btn-primary:hover {
+        background: #0a2235;
+    }
+
+.btn-outline {
+    border: 1px solid #0D304E;
+    color: #0D304E;
+}
+
+    .btn-outline:hover {
+        background: #0D304E;
+        color: #fff;
+    }
+
+.dashboard-shortcuts {
+    background: #f9fafb;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+.shortcuts-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 15px;
+}
+
+    .shortcuts-buttons a {
+        padding: 8px 16px;
+        border-radius: 6px;
+        text-decoration: none;
+        transition: 0.2s;
+    }
+
+.btn-secondary {
+    background: #6b7280;
+    color: #fff;
+}
+
+    .btn-secondary:hover {
+        background: #4b5563;
+    }
+
+.btn-danger {
+    background: #f87171;
+    color: #fff;
+}
+
+    .btn-danger:hover {
+        background: #dc2626;
+    }

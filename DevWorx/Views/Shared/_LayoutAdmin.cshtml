@@ -1,0 +1,50 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>@ViewData["Title"] - لوحة التحكم</title>
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+        <link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/css/site.css" />
+    </head>
+    <body style="background:#f3f4f6;font-family:'Tajawal',sans-serif;direction:rtl;text-align:right;">
+    
+        <nav style="background:#111827;color:white;padding:15px;">
+            <div class="container d-flex justify-content-between align-items-center">
+                <h3 style="margin:0;">لوحة التحكم - DevWorx</h3>
+                <div>
+                    <a href="@Url.Action("Index", "Dashboard")" style="color:white;margin-left:10px;">الملخص</a>
+                    <a href="@Url.Action("Index", "Services")" style="color:white;margin-left:10px;">الخدمات</a>
+                    <a href="@Url.Action("Index", "Packages")" style="color:white;margin-left:10px;">الباقات</a>
+                    @* تسجيل الخروج يجب أن يكون POST لأن AuthController.Logout معرف كـ [HttpPost] *@
+                    <a href="#" style="color:#f87171;margin-left:10px;" onclick="document.getElementById('logoutForm').submit(); return false;">تسجيل الخروج</a>
+                </div>
+            </div>
+        </nav>
+    
+        <main class="container py-4">
+            @RenderBody()
+        </main>
+    
+        <footer style="text-align:center;color:#9ca3af;padding:20px;">
+            <small>© @DateTime.Now.Year - DevWorx Dashboard</small>
+        </footer>
+    
+        @* نموذج تسجيل الخروج POST صغير مع antiforgery token *@
+        <form id="logoutForm" asp-controller="Auth" asp-action="Logout" method="post" style="display:none;">
+            @Html.AntiForgeryToken()
+        </form>
+
+        <link rel="stylesheet" href="~/lib/simditor/styles/simditor.css" />
+
+        <script src="~/lib/jquery/dist/jquery.min.js"></script>
+        <script src="~/lib/simditor/scripts/module.js"></script>
+        <script src="~/lib/simditor/scripts/hotkeys.js"></script>
+        <script src="~/lib/simditor/scripts/uploader.js"></script>
+        <script src="~/lib/simditor/scripts/simditor.js"></script>
+
+        <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+        @RenderSection("Scripts", required: false)
+    </body>
+</html>

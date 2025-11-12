@@ -1,0 +1,161 @@
+﻿/* ========================== */
+/* خطوط وخلفية */
+body {
+    font-family: 'Cairo', sans-serif;
+    background: linear-gradient(135deg, #0D304E, #0d6efd);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+}
+
+/* ========================== */
+/* البطاقة المركزية */
+.login-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 20px;
+}
+
+.login-card {
+    background: #fff;
+    border-radius: 15px;
+    padding: 40px 30px;
+    max-width: 400px;
+    width: 100%;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .login-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    }
+
+/* ========================== */
+/* العنوان */
+.login-header h2 {
+    margin: 0;
+    color: #0D304E;
+    font-weight: 700;
+    font-size: 24px;
+    text-align: center;
+}
+
+.login-header p {
+    color: #6c757d;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* ========================== */
+/* الحقول */
+.login-field {
+    margin-bottom: 20px;
+}
+
+    .login-field label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: 500;
+    }
+
+    .login-field input {
+        width: 100%;
+        padding: 10px 15px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 14px;
+        transition: all 0.2s ease;
+    }
+
+        .login-field input:focus {
+            outline: none;
+            border-color: #0d6efd;
+            box-shadow: 0 0 5px rgba(13, 110, 253, 0.3);
+        }
+
+/* ========================== */
+/* خيارات اضافية */
+.login-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+    .login-options input[type="checkbox"] {
+        margin-right: 5px;
+    }
+
+.forgot-password {
+    color: #0d6efd;
+    text-decoration: none;
+}
+
+    .forgot-password:hover {
+        text-decoration: underline;
+    }
+
+/* ========================== */
+/* الزر */
+.login-btn {
+    width: 100%;
+    background: #0D304E;
+    color: #fff;
+    padding: 12px 0;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+    .login-btn:hover {
+        background: #0d6efd;
+    }
+
+/* ========================== */
+/* الفوتر */
+.login-footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: #6c757d;
+}
+
+    .login-footer a {
+        color: #0d6efd;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+        .login-footer a:hover {
+            text-decoration: underline;
+        }
+
+/* ========================== */
+/* استجابة للشاشات الصغيرة */
+@media (max-width: 500px) {
+    .login-card {
+        padding: 30px 20px;
+    }
+
+    .login-header h2 {
+        font-size: 20px;
+    }
+
+    .login-field input {
+        font-size: 13px;
+    }
+
+    .login-btn {
+        font-size: 15px;
+        padding: 10px 0;
+    }
+}

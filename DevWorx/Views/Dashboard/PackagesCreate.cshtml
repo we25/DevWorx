@@ -1,0 +1,79 @@
+﻿@* @model DevWorx.Models.Packages
+@{
+    ViewData["Title"] = "إضافة باقة جديدة";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<style>
+    body {
+        direction: rtl;
+        font-family: 'Tajawal', sans-serif;
+        text-align: right;
+    }
+
+    h1 {
+        color: #2c3e50;
+        border-bottom: 2px solid #27ae60;
+        padding-bottom: 10px;
+        text-align: center;
+    }
+
+    .form-container {
+        max-width: 600px;
+        margin: 20px auto;
+        background: #f9f9f9;
+        padding: 20px;
+        border-radius: 8px;
+    }
+
+    label {
+        font-weight: bold;
+    }
+
+    input, textarea, button {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 10px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+    }
+
+    button {
+        background: #27ae60;
+        color: white;
+        font-weight: bold;
+    }
+</style>
+
+<h1>إضافة باقة جديدة</h1>
+
+<div class="form-container">
+    <form asp-action="PackagesCreate" method="post">
+        @Html.AntiForgeryToken()
+        <div>
+            <label asp-for="Title"></label>
+            <input asp-for="Title" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+        <div>
+            <label asp-for="Description"></label>
+            <textarea asp-for="Description"></textarea>
+        </div>
+        <div>
+            <label asp-for="CurrentPrice"></label>
+            <input asp-for="CurrentPrice" type="number" step="0.01" />
+        </div>
+        <div>
+            <label asp-for="OldPrice"></label>
+            <input asp-for="OldPrice" type="number" step="0.01" />
+        </div>
+        <button type="submit">💾 حفظ</button>
+    </form>
+
+    <a href="/Dashboard/Packages" style="display:block;text-align:center;margin-top:10px;color:#3498db;">↩️ العودة للقائمة</a>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+ *@
